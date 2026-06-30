@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloce Motors | Future of Driving</title>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* --- Keyframe Animations --- */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 46, 99, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(255, 46, 99, 0.8); }
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff2e63;
+            animation: glow 3s infinite;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff2e63;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            /* Using a high-quality placeholder supercar image */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(10,10,10,1)), 
+                        url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 span {
+            color: #ff2e63;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #ff2e63;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 46, 99, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #e02251;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 46, 99, 0.6);
+        }
+
+        /* --- Features Section --- */
+        .showcase {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #ff2e63;
+            margin: 10px auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Car Cards with Hover Animation --- */
+        .card {
+            background: #161616;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            position: relative;
+            opacity: 0; /* Handled by scroll animation triggering */
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        /* Staggering the initial card entry load slightly */
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 46, 99, 0.2);
+        }
+
+        .card-img-wrapper {
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #222;
+            padding-top: 15px;
+        }
+
+        .price {
+            color: #ff2e63;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            nav { display: none; } /* Simplified for single file snippet */
+            .hero-content h1 { font-size: 2.5rem; }
+            .showcase { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Veloce</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#models">Models</a>
+            <a href="#hypercars">Hypercars</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Redefining The <span>Hypercar</span></h1>
+            <p>Experience engineered perfection. Seamless aerodynamics, blistering acceleration, and zero compromise on luxury. The future doesn't wait, neither should you.</p>
+            <a href="#models" class="btn">Explore Models</a>
+        </div>
+    </section>
+
+    <section class="showcase" id="models">
+        <h2 class="section-title">The Lineup</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="Veloce Phantom">
+                </div>
+                <div class="card-content">
+                    <h3>Veloce Phantom</h3>
+                    <p>A masterclass in pure electric performance. 0-60 mph in 1.9 seconds with smart track-trace dynamics.</p>
+                    <div class="card-meta">
+                        <span class="price">$145,000</span>
+                        <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem;">Details →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80" alt="Aero GT">
+                </div>
+                <div class="card-content">
+                    <h3>Aero GT</h3>
+                    <p>Twin-turbocharged V8 precision combined with aggressive track-honed carbon fiber aerodynamics.</p>
+                    <div class="card-meta">
+                        <span class="price">$210,000</span>
+                        <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem;">Details →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=600&q=80" alt="Chronos EV">
+                </div>
+                <div class="card-content">
+                    <h3>Chronos Stealth</h3>
+                    <p>Monolithic design meeting luxury touring. Designed for endless autonomous cross-continent road trips.</p>
+                    <div class="card-meta">
+                        <span class="price">$185,000</span>
+                        <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem;">Details →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
